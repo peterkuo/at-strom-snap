@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="de" data-region="AT">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="at-strom-snap — a simple offline counter for phones, tablets and desktops.">
+  <meta name="description" content="Österreich Stromrechnung &amp; SNAP 20 % Netzrabatt Rechner (AT 2026): Energie, regionale SNE-V 2026 Netzentgelte mit 20 % Sommer-Mittagsrabatt (Apr–Sep 10:00–16:00), ElAbg, EAG-Förderkosten &amp; 20 % USt 100 % lokal berechnen.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="at-strom-snap">
-  <meta property="og:description" content="at-strom-snap — a simple offline counter for phones, tablets and desktops.">
-  <title>at-strom-snap</title>
+  <meta property="og:title" content="Österreich Stromrechnung &amp; SNAP 20 % Netzrabatt Rechner (AT 2026)">
+  <meta property="og:description" content="Wie viel spart der neue E-Control SNAP 20 %-Sommer-Mittagsrabatt (Apr–Sep, 10:00–16:00) 2026? Exakte 4-Teile-Stromrechnung für Wien, NÖ, OÖ &amp; Steiermark.">
+  <title>Stromrechnung &amp; SNAP</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
@@ -17,6 +17,9 @@
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./calc-kit.js"></script>
+  <script defer src="./calc-descriptor.js"></script>
+  <script defer src="./calc.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,59 +27,297 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">at-strom-snap</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main data-region="AT">
+    <header class="topbar">
+      <div class="brand">
+        <div class="title-row">
+          <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+          <strong id="appTitle" data-text="appTitle">Stromrechnung &amp; SNAP</strong>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">AT · 2026</span>
+        </div>
+        <span class="ver-wrap" dir="ltr">
+          <small id="version"></small>
+          <small class="beta-tag">· Beta</small>
+          <small class="byline">by TaiOne</small>
+        </span>
+      </div>
+      <div class="top-actions">
+        <button id="undoStepBtn" type="button" class="icon-btn" aria-label="Rückgängig" disabled>↶</button>
+        <button id="redoStepBtn" type="button" class="icon-btn" aria-label="Wiederherstellen" disabled>↷</button>
+        <button id="help" type="button" class="icon-btn" aria-label="Hilfe &amp; Einstellungen" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <div id="lawReview" class="law-banner" role="status" hidden>
+      <span data-text="lawReviewText">Tarifstand 2026 (SNE-V 2018-Novelle 2026, EAG-Förderbeitrag &amp; 0,1 ct ElAbg). Ab 2027 bitte neue E-Control-Netztarife und die Leistungspreis-Umstellung prüfen.</span>
+    </div>
+
+    <div id="storageBanner" class="storage-banner" role="status" hidden>
+      <span data-text="storageRecoveryMsg">Gespeicherte Einstellungen hatten ein neueres oder unlesbares Format. Sichere Standardwerte sind aktiv.</span>
+      <button id="recoverStorageBtn" type="button" class="btn-ghost" data-text="storageRecoverBtn">Gespeicherte Daten zurücksetzen</button>
+    </div>
+
+    <div id="errorBanner" class="storage-banner" role="alert" hidden>
+      <span data-text="errorRecovery">Unerwarteter Fehler. Eingaben zurücksetzen oder Seite neu laden.</span>
+      <button id="errorReset" type="button" class="btn-ghost" data-text="reset">Zurücksetzen</button>
+    </div>
+
+    <div class="workbench-grid">
+      <div class="results-col">
+        <section class="card hero-card" aria-live="polite">
+          <div class="hero-head">
+            <span class="label" data-text="heroLabel">Jahresstromrechnung 2026 (Brutto inkl. 20 % USt)</span>
+            <span id="statusPill" class="status-pill" data-status="ok">SNAP −20 % spart +8,82 €/Jahr</span>
+          </div>
+
+          <div class="hero-metric">
+            <output id="annualTotalOut" dir="ltr">1.134,16 € / Jahr</output>
+            <span id="monthlyTotalOut" class="sub-metric num" dir="ltr">94,51 € / Mo</span>
+          </div>
+
+          <div class="compare-bars" aria-hidden="true">
+            <div class="bar-row">
+              <span class="bar-label" data-text="barEnergyLabel">1. Energie (Netto)</span>
+              <div class="bar-track"><span id="barEnergyFill" class="bar-fill bar-energy" style="width:49%"></span></div>
+              <strong id="barEnergyVal" class="bar-val num" dir="ltr">555,50 €</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barGridLabel">2. Netz nach SNAP</span>
+              <div class="bar-track"><span id="barGridFill" class="bar-fill bar-grid" style="width:30%"></span></div>
+              <strong id="barGridVal" class="bar-val num accent-text" dir="ltr">341,61 €</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barLeviesLabel">3. Abgaben (Netto)</span>
+              <div class="bar-track"><span id="barLeviesFill" class="bar-fill bar-levies" style="width:4%"></span></div>
+              <strong id="barLeviesVal" class="bar-val num" dir="ltr">48,02 €</strong>
+            </div>
+            <div class="bar-row">
+              <span class="bar-label" data-text="barVatLabel">4. 20 % USt</span>
+              <div class="bar-track"><span id="barVatFill" class="bar-fill bar-vat" style="width:17%"></span></div>
+              <strong id="barVatVal" class="bar-val num" dir="ltr">189,03 €</strong>
+            </div>
+          </div>
+
+          <div class="hero-foot-grid">
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiSnapSavingsLabel">SNAP-Ersparnis (Brutto)</span>
+              <strong id="snapSavingsOut" class="num accent-text" dir="ltr">8,82 € / Jahr</strong>
+              <small id="snapSavingsSub" class="cell-sub num" dir="ltr">525 kWh im Apr–Sep 10–16h</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiSnapRateLabel">SNAP-Netzpreis (Netto)</span>
+              <strong id="snapRateOut" class="num" dir="ltr">5,58 ct/kWh</strong>
+              <small id="snapRateSub" class="cell-sub num" dir="ltr">Regulär 6,98 ct/kWh (−20 % Arbeit)</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiEffUnitLabel">Ø Gesamtpreis (Brutto)</span>
+              <strong id="effUnitOut" class="num" dir="ltr">32,40 ct/kWh</strong>
+              <small id="effUnitSub" class="cell-sub num" dir="ltr">Ohne SNAP: 1.142,98 €/Jahr</small>
+            </div>
+            <div class="foot-cell">
+              <span class="muted" data-text="kpiNoSnapLabel">Vergleich ohne SNAP</span>
+              <strong id="noSnapTotalOut" class="num" dir="ltr">1.142,98 €</strong>
+              <small id="noSnapSub" class="cell-sub num" dir="ltr">95,25 €/Mo bei 0 % Mittagsanteil</small>
+            </div>
+          </div>
+
+          <p id="insightBanner" class="insight-banner"></p>
+        </section>
+
+        <section class="card actions-card">
+          <p class="statutory-bar" data-text="formulaRuleBar">Exakte Euro-Cent-Arithmetik (BigInt HALF_UP) · E-Control SNE-V 2026 · SNAP −20 % · 20 % USt</p>
+          <div class="trace-meta" dir="ltr">
+            <span data-text="traceLabel">Aktives Regelwerk:</span>
+            <code id="traceRuleVal">at-strom-snap-2026 · 2026-12-30</code>
+          </div>
+
+          <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
+            <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span data-text="shareIncludeScenarioLabel">Meinen Verbrauch, Tarife &amp; #-Link beim Teilen einbeziehen</span>
+          </button>
+
+          <div class="action-row">
+            <button id="shareBtn" type="button" class="btn-primary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+              <span data-text="shareResultBtn">Teilen</span>
+            </button>
+            <button id="copySummary" type="button" class="btn-secondary">
+              <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span data-text="copySummary">Kopieren</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="btn-ghost" data-text="exportCsvBtn">CSV</button>
+            <button id="printBtn" type="button" class="btn-ghost" data-text="printBtn">Drucken</button>
+            <button id="resetBtn" type="button" class="btn-ghost" data-text="reset">Zurücksetzen</button>
+          </div>
+
+          <div id="copyFallbackBox" class="copy-fallback" hidden>
+            <div class="copy-fallback-head">
+              <label for="copyFallbackArea" data-text="copyManualHint">Berechnung markieren und kopieren:</label>
+              <button id="closeCopyFallbackBtn" type="button" class="btn-ghost" data-text="close">Schließen</button>
+            </div>
+            <textarea id="copyFallbackArea" rows="4" readonly></textarea>
+          </div>
+
+          <p id="disclaimerShort" class="disclaimer" data-text="disclaimerShort"></p>
+        </section>
+      </div>
+
+      <div class="controls-col">
+        <section class="card controls-card">
+          <div class="field preset-field">
+            <span class="label" data-text="presetLabel">Österreich-Szenarien (NE7 · 2026)</span>
+            <div class="preset-grid" role="group">
+              <button id="presetWienAptBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetWienApt">Wien · 2.000</button>
+              <button id="presetWienFamBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetWienFam">Wien · 3.500</button>
+              <button id="presetNoeSmartBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetNoeSmart">NÖ · 5.000</button>
+              <button id="presetStmkEvBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetStmkEv">Stmk EV · 8.500</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="gridAreaLabel">Netzgebiet (NE7 · SNE-V 2026 Arbeitspreis)</span>
+            <div class="seg-row-4" role="group">
+              <button type="button" class="seg-btn" data-grid-area="wien" aria-pressed="true" data-text="areaWien">Wien · 6,98</button>
+              <button type="button" class="seg-btn" data-grid-area="noe" aria-pressed="false" data-text="areaNoe">NÖ · 8,79</button>
+              <button type="button" class="seg-btn" data-grid-area="ooe" aria-pressed="false" data-text="areaOoe">OÖ · 6,29</button>
+              <button type="button" class="seg-btn" data-grid-area="stmk" aria-pressed="false" data-text="areaStmk">Stmk · 8,82</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <span class="label" data-text="snapPresetLabel">SNAP-Anteil Apr–Sep 10:00–16:00 (20 % auf Netzarbeitspreis)</span>
+            <div class="seg-row-4" role="group">
+              <button id="snapOpt0Btn" type="button" class="seg-btn" aria-pressed="false" data-text="snapOpt0">0 % Kein</button>
+              <button id="snapOpt15Btn" type="button" class="seg-btn" aria-pressed="true" data-text="snapOpt15">15 % Std.</button>
+              <button id="snapOpt25Btn" type="button" class="seg-btn" aria-pressed="false" data-text="snapOpt25">25 % Smart</button>
+              <button id="snapOpt40Btn" type="button" class="seg-btn" aria-pressed="false" data-text="snapOpt40">40 % EV/WP</button>
+            </div>
+          </div>
+
+          <div class="statutory-box">
+            <strong data-text="statutoryBoxTitle">2026 Abgaben (Netto): 0,10 ct ElAbg + 0,62 ct EAG + 22,82 €/J fix</strong>
+            <small data-text="statutoryBoxDetail">ElAbgG 2026 Haushalte 0,100 ct/kWh · EAG-Förderbeitrag 0,620 ct/kWh + 3,796 €/J (BGBl. II 301/2025) · Förderpauschale 19,02 €/J · Netz fix 80,16 €/J (Stmk 82,80 €/J mit 28,80 € Messung) · 20 % USt.</small>
+          </div>
+
+          <div class="num-grid">
+            <div class="field">
+              <label for="annualKwhInput" class="label" data-text="annualKwhLabel">Jahresverbrauch (kWh/Jahr)</label>
+              <div class="stepper">
+                <button id="kwhDown" type="button" aria-label="-500 kWh">−500</button>
+                <input size="1" id="annualKwhInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="50000" value="3500" dir="ltr">
+                <button id="kwhUp" type="button" aria-label="+500 kWh">+500</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="snapShareInput" class="label" data-text="snapShareLabel">SNAP-Mittagsanteil (%)</label>
+              <div class="stepper">
+                <button id="snapDown" type="button" aria-label="-5 %">−5</button>
+                <input size="1" id="snapShareInput" type="text" inputmode="numeric" autocomplete="off" data-min="0" data-max="80" value="15" dir="ltr">
+                <button id="snapUp" type="button" aria-label="+5 %">+5</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="num-grid">
+            <div class="field">
+              <label for="energyUnitInput" class="label" data-text="energyUnitLabel">Energiepreis Netto (ct/kWh)</label>
+              <div class="stepper">
+                <button id="energyUnitDown" type="button" aria-label="-0.50 ct" data-text="stepHalfDown">−0,5</button>
+                <input size="1" id="energyUnitInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="80,00" value="14,50" dir="ltr">
+                <button id="energyUnitUp" type="button" aria-label="+0.50 ct" data-text="stepHalfUp">+0,5</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="energyBaseInput" class="label" data-text="energyBaseLabel">Energie-Grundpreis (€/Mo)</label>
+              <div class="stepper">
+                <button id="energyBaseDown" type="button" aria-label="-1 €">−1</button>
+                <input size="1" id="energyBaseInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="100,00" value="4,00" dir="ltr">
+                <button id="energyBaseUp" type="button" aria-label="+1 €">+1</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="gridUsageInput" class="label" data-text="gridUsageLabel">Netznutzung Netto (ct/kWh)</label>
+            <div class="stepper">
+              <button id="gridUsageDown" type="button" aria-label="-0.50 ct" data-text="stepHalfDown">−0,5</button>
+              <input size="1" id="gridUsageInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="40,00" value="6,98" dir="ltr">
+              <button id="gridUsageUp" type="button" aria-label="+0.50 ct" data-text="stepHalfUp">+0,5</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
   </main>
+
   <dialog aria-labelledby="guide">
     <form method="dialog">
-      <h2 id="guide" data-text="help">Help</h2>
-      <button id="close" aria-label="Close">×</button>
+      <h2 id="guide" data-text="help">Hilfe &amp; Einstellungen</h2>
+      <button id="close" aria-label="Schließen">×</button>
     </form>
+
     <div class="lang-row">
-      <label for="language" data-text="language">Language</label>
-      <select id="language" aria-label="Language"></select>
+      <label for="language" data-text="language">Sprache</label>
+      <select id="language" aria-label="Sprache"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+
+    <button id="share" type="button" class="share-top-btn">
+      <svg class="btn-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg>
+      <span data-text="share">App-Link teilen</span>
+    </button>
+
+    <section class="help-section">
+      <h3 data-text="rulesHeading">Offizielle 2026er E-Control SNAP-Regeln &amp; Abgaben</h3>
+      <p data-text="rulesBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="scopeHeading">Was der 20 %-SNAP-Rabatt abdeckt — und was nicht</h3>
+      <p data-text="scopeBody"></p>
+    </section>
+
+    <section class="help-section">
+      <h3 data-text="disclaimerHeading">Rechtlicher Hinweis &amp; Datenschutz</h3>
+      <p data-text="disclaimerBody"></p>
+    </section>
+
     <!-- web:install -->
-    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <button id="update" type="button" data-text="checkUpdate" hidden>Nach Updates suchen und installieren</button>
     <p data-text="browserUpdates"></p>
     <span id="updateStatus" role="status"></span>
     <a id="offline" href="./offline.html" download="at-strom-snap.html">
-      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+      <span data-text="download">Offline-HTML herunterladen</span> <small dir="ltr">Ctrl+S · ⌘S</small>
     </a>
     <p data-text="downloadHelp"></p>
     <details id="versions">
-      <summary data-text="pastTitle">Version history</summary>
-      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <summary data-text="pastTitle">Versionsverlauf</summary>
+      <div class="current-version"><span data-text="pastCurrent">Aktuelle Version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
       <p data-text="pastHint"></p>
       <p id="versionNotice" role="status" hidden></p>
       <ul id="pastVersions"></ul>
-      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Alle Versionen anzeigen</button>
     </details>
     <h3>iPhone / iPad</h3>
     <p data-text="installApple"></p>
     <h3>Android</h3>
     <p data-text="installAndroid"></p>
     <!-- /web:install -->
+
     <footer>
       <p data-text="author"></p>
       <div class="footer-links">
-        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">More apps by TaiOne ↗</a>
+        <a id="moreApps" href="https://peterkuo.github.io/webApps/" target="_blank" rel="noopener noreferrer" data-text="moreApps">Weitere Apps von TaiOne ↗</a>
         <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=at-strom-snap&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
         <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
       </div>
     </footer>
   </dialog>
-  <div id="toast" popover="manual" role="status" aria-live="polite"></div>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="undoBtn" type="button" hidden data-text="undo">Rückgängig</button>
+  </div>
 </body>
 </html>

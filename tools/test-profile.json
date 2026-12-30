@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "status": "draft",
+  "status": "confirmed",
   "device": "general",
   "checkedVersion": "v001",
   "sources": [
@@ -9,15 +9,15 @@
       "kind": "approved",
       "source": "webapp-kit/design.md",
       "section": "適用範圍與裝置優先順序",
-      "scope": "一般全裝置工具的共同起點",
-      "reason": "依實際用途確認輸入與支援範圍",
+      "scope": "奧地利 2026 電費帳單與 E-Control SNAP 20% 夏季正午電網費折扣（4–9 月 10:00–16:00）試算之桌機雙欄一屏、手機觸控與 A4 列印",
+      "reason": "一般全裝置試算工具，支援桌機鍵鼠、手機直橫向觸控與離線單檔",
       "version": "R219 r3"
     }
   ],
   "tasks": [
     {
-      "id": "main",
-      "name": "完成一次主要操作",
+      "id": "at-strom-snap-bill",
+      "name": "試算奧地利 2026 四大電費結構（能源費、含 20% SNAP 折扣之區域電網費、法定稅費與 20% 增值稅）並比較有無 SNAP 之年度省額",
       "sources": [
         "devices"
       ],
@@ -37,9 +37,9 @@
             "max": [1024, 1366]
           },
           "dpr": [1],
-          "minimum": "可觸控並讀到結果",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "行動直向操作"
+          "minimum": "頂列 ≤ 56px，首屏即見年度總電費、月均費、SNAP 20% 年度省額與 4 大帳單構成條，可一鍵切換 4 區電網與家庭／EV 情境",
+          "fallback": "保留完整數值輸入、加減步進與純文字複製區",
+          "reason": "奧地利住戶於手機快速估算 2026 電費與 Smart Meter SNAP 省費效益"
         },
         {
           "id": "landscape",
@@ -56,9 +56,9 @@
             "max": [1366, 1024]
           },
           "dpr": [1],
-          "minimum": "可觸控並讀到結果",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "旋轉後仍可完成操作"
+          "minimum": "橫向旋轉後無水平溢位或遮擋，所有按鈕熱區 ≥ 44px",
+          "fallback": "保留垂直捲動與完整輸入結果對應",
+          "reason": "行動裝置橫向檢視與平板分割畫面"
         },
         {
           "id": "desktop",
@@ -76,9 +76,9 @@
             "max": [1920, 1080]
           },
           "dpr": [1],
-          "minimum": "可用滑鼠或鍵盤操作",
-          "fallback": "保留可讀內容及可用操作",
-          "reason": "桌面與分割視窗"
+          "minimum": "1280×800 左輸入右結果雙欄一屏收盡，支援鍵盤輸入、CSV 匯出與乾淨 A4 列印",
+          "fallback": "窄視窗自動退回單欄堆疊，保留全部功能",
+          "reason": "桌面瀏覽器核對 2026 奧地利電費帳單與列印留存"
         }
       ]
     }

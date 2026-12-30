@@ -1,0 +1,823 @@
+{
+  "schemaVersion": "1.0.0",
+  "appId": "at-strom-snap",
+  "cases": [
+    {
+      "id": "AT-SNAP-01-DEFAULT-WIEN-FAMILY-3500",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "E-Control-SNE-V-2018-Novelle-2026-BGBl-II-305-2025",
+        "BGBl-II-301-2025-EAG-Foerderbeitrag-2026",
+        "ElAbgG-2026-0.1ct"
+      ],
+      "input": {
+        "annualKwh": "3500",
+        "gridArea": "wien",
+        "energyUnitNetCt": "14,50",
+        "energyBaseMonthlyEur": "4,00",
+        "gridUsageNetCt": "6,98",
+        "snapSharePct": "15"
+      },
+      "expected": {
+        "snapKwh": 525,
+        "regularKwh": 2975,
+        "snapUnitNetCct": "558",
+        "gridLossNetMct": 700,
+        "energyWorkNetCents": "50750",
+        "energyBaseAnnualNetCents": "4800",
+        "energyTotalNetCents": "55550",
+        "gridUsageNoSnapNetCents": "24430",
+        "snapSavingsNetCents": "735",
+        "gridUsageAfterSnapNetCents": "23695",
+        "gridLossNetCents": "2450",
+        "gridFixedNetCents": "8016",
+        "gridTotalNoSnapNetCents": "34896",
+        "gridTotalAfterSnapNetCents": "34161",
+        "leviesTotalNetCents": "4802",
+        "totalNetNoSnapCents": "95248",
+        "totalNetAfterSnapCents": "94513",
+        "vatNoSnapCents": "19050",
+        "vatAfterSnapCents": "18903",
+        "totalGrossNoSnapCents": "114298",
+        "totalGrossAfterSnapCents": "113416",
+        "monthlyGrossNoSnapCents": "9525",
+        "monthlyGrossAfterSnapCents": "9451",
+        "snapSavingsGrossCents": "882",
+        "hasConsumption": true,
+        "effectiveGrossUnitCct": "3240"
+      },
+      "derivation": [
+        "Wien NE7 2026: Netznutzung 6.98 ct/kWh, published SNAP -20% rate (§ 5 BGBl. II 305/2025) = 5.58 ct/kWh (discount 1.40 ct/kWh); Verlust 0.700 ct/kWh; Grundpreis 54.00 + Messentgelt 26.16 = 80.16 EUR/yr net",
+        "SNAP kWh = 3500 * 15% = 525 kWh -> SNAP discount net = round(525 * 140 / 100) = 735 cents (7.35 EUR)",
+        "Levies 2026 net = round((3500 * 720 + 2281600) / 1000) = 4802 cents (48.02 EUR: 0.100 ElAbg + 0.620 EAG work + 19.02 Pauschale + 3.796 EAG base)",
+        "Net after SNAP = 55550 + 34161 + 4802 = 94513 cents; 20% USt = 18903 -> Gross = 113416 cents (1,134.16 EUR/yr, saves 8.82 EUR/yr gross vs No-SNAP)"
+      ]
+    },
+    {
+      "id": "AT-SNAP-02-WIEN-APT-2000",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "E-Control-SNE-V-2018-Novelle-2026-BGBl-II-305-2025",
+        "Wiener-Netze-Preisblatt-2026"
+      ],
+      "input": {
+        "annualKwh": "2000",
+        "gridArea": "wien",
+        "energyUnitNetCt": "14,50",
+        "energyBaseMonthlyEur": "4,00",
+        "gridUsageNetCt": "6,98",
+        "snapSharePct": "15"
+      },
+      "expected": {
+        "snapKwh": 300,
+        "regularKwh": 1700,
+        "energyTotalNetCents": "33800",
+        "snapSavingsNetCents": "420",
+        "gridTotalAfterSnapNetCents": "22956",
+        "leviesTotalNetCents": "3722",
+        "totalNetAfterSnapCents": "60478",
+        "vatAfterSnapCents": "12096",
+        "totalGrossNoSnapCents": "73078",
+        "totalGrossAfterSnapCents": "72574",
+        "monthlyGrossAfterSnapCents": "6048",
+        "snapSavingsGrossCents": "504",
+        "hasConsumption": true,
+        "effectiveGrossUnitCct": "3629"
+      },
+      "derivation": [
+        "2,000 kWh Wien apartment: 300 kWh in SNAP window saves 4.19 EUR net / 5.03 EUR gross",
+        "Total gross = 725.75 EUR/yr (60.48 EUR/mo; effective 36.29 ct/kWh gross)"
+      ]
+    },
+    {
+      "id": "AT-SNAP-03-NOE-SMART-5000",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "E-Control-SNE-V-2018-Novelle-2026-BGBl-II-305-2025",
+        "Netz-NOE-Preisblatt-2026"
+      ],
+      "input": {
+        "annualKwh": "5000",
+        "gridArea": "noe",
+        "energyUnitNetCt": "14,50",
+        "energyBaseMonthlyEur": "4,00",
+        "gridUsageNetCt": "8,79",
+        "snapSharePct": "25"
+      },
+      "expected": {
+        "snapKwh": 1250,
+        "regularKwh": 3750,
+        "snapUnitNetCct": "703",
+        "gridLossNetMct": 384,
+        "energyTotalNetCents": "77300",
+        "snapSavingsNetCents": "2200",
+        "gridTotalNoSnapNetCents": "53886",
+        "gridTotalAfterSnapNetCents": "51686",
+        "leviesTotalNetCents": "5882",
+        "totalNetAfterSnapCents": "134868",
+        "vatAfterSnapCents": "26974",
+        "totalGrossNoSnapCents": "164482",
+        "totalGrossAfterSnapCents": "161842",
+        "monthlyGrossAfterSnapCents": "13487",
+        "snapSavingsGrossCents": "2640",
+        "hasConsumption": true,
+        "effectiveGrossUnitCct": "3237"
+      },
+      "derivation": [
+        "Netz NÖ 2026 NE7: 8.79 ct/kWh (SNAP -20% = 7.03 ct/kWh), loss 0.384 ct/kWh",
+        "5,000 kWh * 25% = 1,250 kWh SNAP -> saves 21.98 EUR net / 26.38 EUR gross"
+      ]
+    },
+    {
+      "id": "AT-SNAP-04-STMK-EV-HP-8500",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "E-Control-SNE-V-2018-Novelle-2026-BGBl-II-305-2025",
+        "Energienetze-Steiermark-2026"
+      ],
+      "input": {
+        "annualKwh": "8500",
+        "gridArea": "stmk",
+        "energyUnitNetCt": "13,90",
+        "energyBaseMonthlyEur": "4,00",
+        "gridUsageNetCt": "8,82",
+        "snapSharePct": "40"
+      },
+      "expected": {
+        "snapKwh": 3400,
+        "regularKwh": 5100,
+        "snapUnitNetCct": "706",
+        "gridLossNetMct": 336,
+        "energyTotalNetCents": "122950",
+        "snapSavingsNetCents": "5984",
+        "gridFixedNetCents": "8280",
+        "gridTotalNoSnapNetCents": "86106",
+        "gridTotalAfterSnapNetCents": "80122",
+        "leviesTotalNetCents": "8402",
+        "totalNetAfterSnapCents": "211474",
+        "vatAfterSnapCents": "42295",
+        "totalGrossNoSnapCents": "260950",
+        "totalGrossAfterSnapCents": "253769",
+        "monthlyGrossAfterSnapCents": "21147",
+        "snapSavingsGrossCents": "7181",
+        "hasConsumption": true,
+        "effectiveGrossUnitCct": "2986"
+      },
+      "derivation": [
+        "Steiermark 2026 NE7 (EN_03-2026 Preisblatt): 8.82 ct/kWh (published SNAP = 7.06 ct/kWh, discount 1.76 ct/kWh), loss 0.336 ct/kWh, Grundpreis 54.00 + Messentgelt 28.80 = 82.80 EUR/yr net",
+        "8,500 kWh * 40% = 3,400 kWh SNAP -> saves 59.84 EUR net / 71.81 EUR gross; total gross = 2,537.69 EUR/yr"
+      ]
+    },
+    {
+      "id": "AT-SNAP-05-OOE-FAMILY-3500",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "E-Control-SNE-V-2018-Novelle-2026-BGBl-II-305-2025",
+        "Netz-OOE-2026"
+      ],
+      "input": {
+        "annualKwh": "3500",
+        "gridArea": "ooe",
+        "energyUnitNetCt": "14,50",
+        "energyBaseMonthlyEur": "4,00",
+        "gridUsageNetCt": "6,29",
+        "snapSharePct": "20"
+      },
+      "expected": {
+        "snapKwh": 700,
+        "regularKwh": 2800,
+        "snapUnitNetCct": "503",
+        "gridLossNetMct": 528,
+        "snapSavingsNetCents": "882",
+        "gridTotalAfterSnapNetCents": "30997",
+        "totalGrossNoSnapCents": "110677",
+        "totalGrossAfterSnapCents": "109619",
+        "snapSavingsGrossCents": "1058",
+        "effectiveGrossUnitCct": "3132"
+      },
+      "derivation": [
+        "Netz OÖ 2026 NE7: 6.29 ct/kWh (SNAP -20% = 5.03 ct/kWh), loss 0.528 ct/kWh",
+        "3,500 kWh * 20% = 700 kWh SNAP -> saves 8.81 EUR net / 10.57 EUR gross"
+      ]
+    },
+    {
+      "id": "AT-SNAP-06-NO-SNAP-ZERO-SHARE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "E-Control-SNE-V-2018-Novelle-2026-BGBl-II-305-2025"
+      ],
+      "input": {
+        "annualKwh": "3500",
+        "gridArea": "wien",
+        "energyUnitNetCt": "14,50",
+        "energyBaseMonthlyEur": "4,00",
+        "gridUsageNetCt": "6,98",
+        "snapSharePct": "0"
+      },
+      "expected": {
+        "snapKwh": 0,
+        "regularKwh": 3500,
+        "snapSavingsNetCents": "0",
+        "snapSavingsGrossCents": "0",
+        "totalGrossNoSnapCents": "114298",
+        "totalGrossAfterSnapCents": "114298",
+        "effectiveGrossUnitCct": "3266"
+      },
+      "derivation": [
+        "0% SNAP midday share (or non-IME Smart Meter without 15-min opt-in) yields 0.00 EUR SNAP discount"
+      ]
+    },
+    {
+      "id": "AT-SNAP-07-MAX-SNAP-80PCT",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "E-Control-SNE-V-2018-Novelle-2026-BGBl-II-305-2025"
+      ],
+      "input": {
+        "annualKwh": "4000",
+        "gridArea": "noe",
+        "energyUnitNetCt": "12,00",
+        "energyBaseMonthlyEur": "3,50",
+        "gridUsageNetCt": "8,79",
+        "snapSharePct": "80"
+      },
+      "expected": {
+        "snapKwh": 3200,
+        "regularKwh": 800,
+        "snapSavingsNetCents": "5632",
+        "gridTotalAfterSnapNetCents": "39080",
+        "totalGrossNoSnapCents": "122489",
+        "totalGrossAfterSnapCents": "115730",
+        "snapSavingsGrossCents": "6759",
+        "effectiveGrossUnitCct": "2893"
+      },
+      "derivation": [
+        "Upper bound 80% SNAP share on 4,000 kWh in NÖ = 3,200 kWh midday -> saves 56.26 EUR net / 67.51 EUR gross"
+      ]
+    },
+    {
+      "id": "AT-SNAP-08-ZERO-KWH-FIXED-ONLY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "at-strom-snap/zero-kwh-guard"
+      ],
+      "input": {
+        "annualKwh": "0",
+        "gridArea": "wien",
+        "energyUnitNetCt": "14,50",
+        "energyBaseMonthlyEur": "4,00",
+        "gridUsageNetCt": "6,98",
+        "snapSharePct": "25"
+      },
+      "expected": {
+        "snapKwh": 0,
+        "energyWorkNetCents": "0",
+        "energyTotalNetCents": "4800",
+        "gridTotalAfterSnapNetCents": "8016",
+        "leviesTotalNetCents": "2282",
+        "totalNetAfterSnapCents": "15098",
+        "vatAfterSnapCents": "3020",
+        "totalGrossAfterSnapCents": "18118",
+        "monthlyGrossAfterSnapCents": "1510",
+        "snapSavingsGrossCents": "0",
+        "hasConsumption": false,
+        "effectiveGrossUnitCct": "0"
+      },
+      "derivation": [
+        "At 0 kWh, only fixed fees apply: 48.00 energy base + 80.16 grid fixed + 22.82 EAG fixed = 150.98 EUR net + 30.20 USt = 181.18 EUR gross; division by 0 guarded"
+      ]
+    },
+    {
+      "id": "AT-SNAP-09-SINGLE-KWH-BOUNDARY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "at-strom-snap/zero-kwh-guard"
+      ],
+      "input": {
+        "annualKwh": "1",
+        "gridArea": "wien",
+        "energyUnitNetCt": "14,50",
+        "energyBaseMonthlyEur": "0,00",
+        "gridUsageNetCt": "6,98",
+        "snapSharePct": "50"
+      },
+      "expected": {
+        "snapKwh": 1,
+        "regularKwh": 0,
+        "energyWorkNetCents": "15",
+        "snapSavingsNetCents": "1",
+        "totalNetAfterSnapCents": "10320",
+        "vatAfterSnapCents": "2064",
+        "totalGrossAfterSnapCents": "12384",
+        "snapSavingsGrossCents": "1",
+        "hasConsumption": true,
+        "effectiveGrossUnitCct": "1238400"
+      },
+      "derivation": [
+        "1 kWh at 50% SNAP rounds HALF_UP to snapKwh=1; activates hasConsumption=true without division error"
+      ]
+    },
+    {
+      "id": "AT-SNAP-10-SNAP-ONLY-GRID-NOT-ENERGY",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "E-Control-SNE-V-2018-Novelle-2026-BGBl-II-305-2025"
+      ],
+      "input": {
+        "annualKwh": "5000",
+        "gridArea": "wien",
+        "energyUnitNetCt": "30,00",
+        "energyBaseMonthlyEur": "0,00",
+        "gridUsageNetCt": "0,00",
+        "snapSharePct": "40"
+      },
+      "expected": {
+        "snapKwh": 2000,
+        "snapUnitNetCct": "0",
+        "snapSavingsNetCents": "0",
+        "snapSavingsGrossCents": "0",
+        "energyTotalNetCents": "150000",
+        "gridTotalAfterSnapNetCents": "11516",
+        "leviesTotalNetCents": "5882",
+        "totalGrossNoSnapCents": "200878",
+        "totalGrossAfterSnapCents": "200878"
+      },
+      "derivation": [
+        "Proves SNAP 20% discount applies ONLY to Netznutzungsentgelt Arbeitspreis: at 0.00 ct grid usage, SNAP savings are strictly 0.00 EUR even at 30 ct energy price and 40% midday share"
+      ]
+    },
+    {
+      "id": "AT-SNAP-11-CUSTOM-TIROL-GRID-RATE",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "E-Control-SNE-V-2018-Novelle-2026-BGBl-II-305-2025"
+      ],
+      "input": {
+        "annualKwh": "4200",
+        "gridArea": "ooe",
+        "energyUnitNetCt": "15,20",
+        "energyBaseMonthlyEur": "5,00",
+        "gridUsageNetCt": "7,50",
+        "snapSharePct": "30"
+      },
+      "expected": {
+        "snapKwh": 1260,
+        "snapUnitNetCct": "600",
+        "energyTotalNetCents": "69840",
+        "snapSavingsNetCents": "1890",
+        "gridTotalAfterSnapNetCents": "39844",
+        "leviesTotalNetCents": "5306",
+        "totalGrossNoSnapCents": "140256",
+        "totalGrossAfterSnapCents": "137988",
+        "snapSavingsGrossCents": "2268",
+        "effectiveGrossUnitCct": "3285"
+      },
+      "derivation": [
+        "Custom editable Netznutzungsentgelt 7.50 ct/kWh (SNAP = 6.00 ct/kWh) works independently of regional default"
+      ]
+    },
+    {
+      "id": "AT-SNAP-12-MAX-50000-KWH-SCALE",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "at-strom-snap/bigint-upper-bound"
+      ],
+      "input": {
+        "annualKwh": "50000",
+        "gridArea": "stmk",
+        "energyUnitNetCt": "16,00",
+        "energyBaseMonthlyEur": "10,00",
+        "gridUsageNetCt": "8,82",
+        "snapSharePct": "35"
+      },
+      "expected": {
+        "snapKwh": 17500,
+        "energyTotalNetCents": "812000",
+        "snapSavingsNetCents": "30800",
+        "gridTotalAfterSnapNetCents": "435280",
+        "leviesTotalNetCents": "38282",
+        "totalGrossNoSnapCents": "1579634",
+        "totalGrossAfterSnapCents": "1542674",
+        "snapSavingsGrossCents": "36960",
+        "effectiveGrossUnitCct": "3085"
+      },
+      "derivation": [
+        "50,000 kWh upper bound computes cleanly in exact BigInt cents without floating-point drift"
+      ]
+    },
+    {
+      "id": "AT-SNAP-13-NOE-ZERO-ENERGY-GRID-REFERENCE",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "Netz-NOE-Preisblatt-2026-3500kWh-401.25EUR"
+      ],
+      "input": {
+        "annualKwh": "3500",
+        "gridArea": "noe",
+        "energyUnitNetCt": "0,00",
+        "energyBaseMonthlyEur": "0,00",
+        "gridUsageNetCt": "8,79",
+        "snapSharePct": "25"
+      },
+      "expected": {
+        "energyTotalNetCents": "0",
+        "gridTotalNoSnapNetCents": "40125",
+        "snapSavingsNetCents": "1540",
+        "gridTotalAfterSnapNetCents": "38585",
+        "leviesTotalNetCents": "4802",
+        "totalGrossNoSnapCents": "53912",
+        "totalGrossAfterSnapCents": "52064",
+        "snapSavingsGrossCents": "1848",
+        "effectiveGrossUnitCct": "1488"
+      },
+      "derivation": [
+        "Matches published Netz NÖ 2026 reference household (3,500 kWh) pure grid total before SNAP: 307.65 + 13.44 + 54.00 + 26.16 = 401.25 EUR net exactly"
+      ]
+    },
+    {
+      "id": "AT-SNAP-14-HALF-UP-ROUNDING-EXACT",
+      "kind": "normal",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "at-strom-snap/half-up-rounding"
+      ],
+      "input": {
+        "annualKwh": "3333",
+        "gridArea": "stmk",
+        "energyUnitNetCt": "14,55",
+        "energyBaseMonthlyEur": "4,15",
+        "gridUsageNetCt": "8,82",
+        "snapSharePct": "17"
+      },
+      "expected": {
+        "snapKwh": 567,
+        "regularKwh": 2766,
+        "energyTotalNetCents": "53475",
+        "snapSavingsNetCents": "998",
+        "gridTotalAfterSnapNetCents": "37799",
+        "leviesTotalNetCents": "4681",
+        "totalNetAfterSnapCents": "95955",
+        "vatAfterSnapCents": "19191",
+        "totalGrossNoSnapCents": "116344",
+        "totalGrossAfterSnapCents": "115146",
+        "snapSavingsGrossCents": "1198",
+        "effectiveGrossUnitCct": "3455"
+      },
+      "derivation": [
+        "Non-round inputs (3,333 kWh, 14.55 ct, 17% SNAP) verify deterministic HALF_UP BigInt rounding across all 4 parts"
+      ]
+    },
+    {
+      "id": "AT-SNAP-15-UPPER-PRICE-CAPS",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "at-strom-snap/upper-caps"
+      ],
+      "input": {
+        "annualKwh": "1000",
+        "gridArea": "wien",
+        "energyUnitNetCt": "80,00",
+        "energyBaseMonthlyEur": "100,00",
+        "gridUsageNetCt": "40,00",
+        "snapSharePct": "80"
+      },
+      "expected": {
+        "snapKwh": 800,
+        "snapUnitNetCct": "3200",
+        "energyTotalNetCents": "200000",
+        "snapSavingsNetCents": "6400",
+        "gridTotalAfterSnapNetCents": "42316",
+        "leviesTotalNetCents": "3002",
+        "totalGrossNoSnapCents": "302062",
+        "totalGrossAfterSnapCents": "294382",
+        "snapSavingsGrossCents": "7680",
+        "effectiveGrossUnitCct": "29438"
+      },
+      "derivation": [
+        "Maximum allowed energy rate (80.00 ct), base fee (100.00 EUR/mo), grid fee (40.00 ct) and SNAP share (80%) evaluate cleanly"
+      ]
+    },
+    {
+      "id": "AT-SNAP-16-ALL-ZERO-STATUTORY-FLOOR",
+      "kind": "boundary",
+      "origin": "independent-hand-calculation",
+      "ruleVersion": "at-strom-snap-2026",
+      "sourceRefs": [
+        "BGBl-II-301-2025-EAG-Foerderbeitrag-2026"
+      ],
+      "input": {
+        "annualKwh": "0",
+        "gridArea": "ooe",
+        "energyUnitNetCt": "0,00",
+        "energyBaseMonthlyEur": "0,00",
+        "gridUsageNetCt": "0,00",
+        "snapSharePct": "0"
+      },
+      "expected": {
+        "energyTotalNetCents": "0",
+        "gridTotalAfterSnapNetCents": "8016",
+        "leviesTotalNetCents": "2282",
+        "totalNetAfterSnapCents": "10298",
+        "vatAfterSnapCents": "2060",
+        "totalGrossAfterSnapCents": "12358",
+        "monthlyGrossAfterSnapCents": "1030",
+        "snapSavingsGrossCents": "0",
+        "hasConsumption": false,
+        "effectiveGrossUnitCct": "0"
+      },
+      "derivation": [
+        "With 0 kWh and 0 supplier fees, statutory fixed grid (54.00 + 26.16 = 80.16 EUR) + EAG fixed (19.02 + 3.796 = 22.82 EUR) = 102.98 EUR net + 20.60 USt = 123.58 EUR gross"
+      ]
+    }
+  ],
+  "r230Probes": {
+    "amount": {
+      "basis": "AT-SNAP-AMOUNT-001: Exact Euro cents / ct/kWh (0,00 .. 500,00) with Austrian/German decimal comma, rejecting grouping dots (1.000) and sub-cent precision (6,985)",
+      "digits": 2,
+      "decimal": ",",
+      "group": ".",
+      "allowGrouping": false,
+      "allowSpaceGrouping": false,
+      "signed": false,
+      "min": "0",
+      "max": "50000",
+      "empty": null,
+      "zero": 0,
+      "grouped": [
+        "1.000",
+        null
+      ],
+      "extra": [
+        [
+          "6,98",
+          698
+        ],
+        [
+          "14,50",
+          1450
+        ],
+        [
+          "6,985",
+          null
+        ],
+        [
+          "1.000,00",
+          null
+        ],
+        [
+          "-1,00",
+          null
+        ],
+        [
+          "500,01",
+          null
+        ]
+      ]
+    },
+    "fields": {
+      "annualKwhField": {
+        "basis": "AT-SNAP-FIELD-KWH-001: Annual consumption accepts integer 0..50000 kWh and retracts on decimals, negatives, or >50000",
+        "field": "annualKwh",
+        "outputId": "totalGrossAfterSnapCents",
+        "valid": [
+          "3500",
+          113416
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-100",
+            null
+          ],
+          [
+            "3500,5",
+            null
+          ],
+          [
+            "50001",
+            null
+          ],
+          [
+            "0",
+            18118
+          ],
+          [
+            "2000",
+            72574
+          ]
+        ]
+      },
+      "energyUnitField": {
+        "basis": "AT-SNAP-FIELD-ENERGY-001: Energy net unit price accepts 0,00..80,00 ct/kWh and retracts on invalid precision or out-of-range values",
+        "field": "energyUnitNetCt",
+        "outputId": "totalGrossAfterSnapCents",
+        "valid": [
+          "14,50",
+          113416
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-1,00",
+            null
+          ],
+          [
+            "14,505",
+            null
+          ],
+          [
+            "80,01",
+            null
+          ],
+          [
+            "0,00",
+            52516
+          ]
+        ]
+      },
+      "gridUsageField": {
+        "basis": "AT-SNAP-FIELD-GRID-001: Grid usage net rate accepts 0,00..40,00 ct/kWh and retracts on invalid values",
+        "field": "gridUsageNetCt",
+        "outputId": "snapSavingsGrossCents",
+        "valid": [
+          "6,98",
+          882
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-0,50",
+            null
+          ],
+          [
+            "6,985",
+            null
+          ],
+          [
+            "40,01",
+            null
+          ],
+          [
+            "0,00",
+            0
+          ]
+        ]
+      },
+      "snapShareField": {
+        "basis": "AT-SNAP-FIELD-SNAP-001: SNAP summer midday share accepts integer 0..80% and retracts on decimals, negatives, or >80%",
+        "field": "snapSharePct",
+        "outputId": "snapSavingsGrossCents",
+        "valid": [
+          "15",
+          882
+        ],
+        "cases": [
+          [
+            "",
+            null
+          ],
+          [
+            "-5",
+            null
+          ],
+          [
+            "15,5",
+            null
+          ],
+          [
+            "81",
+            null
+          ],
+          [
+            "0",
+            0
+          ]
+        ]
+      }
+    },
+    "boundaries": {
+      "snapShareZeroToActive": {
+        "basis": "AT-SNAP-BOUNDARY-SNAP-SHARE: Transitioning snapSharePct 0% -> 15% -> 40% monotonically increases snapSavingsGrossCents from 0 to 882 to 2352 cents",
+        "field": "snapSharePct",
+        "outputId": "snapSavingsGrossCents",
+        "before": [
+          {
+            "annualKwh": "3500",
+            "gridArea": "wien",
+            "gridUsageNetCt": "6,98",
+            "snapSharePct": "0"
+          },
+          0
+        ],
+        "at": [
+          {
+            "annualKwh": "3500",
+            "gridArea": "wien",
+            "gridUsageNetCt": "6,98",
+            "snapSharePct": "15"
+          },
+          882
+        ],
+        "after": [
+          {
+            "annualKwh": "3500",
+            "gridArea": "wien",
+            "gridUsageNetCt": "6,98",
+            "snapSharePct": "40"
+          },
+          2352
+        ]
+      },
+      "gridAreaLossLookup": {
+        "basis": "AT-SNAP-BOUNDARY-GRID-AREA: Switching gridArea wien -> noe -> ooe at 3,500 kWh maps exact 2026 E-Control Netzverlustentgelt 2450 -> 1344 -> 1848 cents",
+        "field": "gridArea",
+        "outputId": "gridLossNetCents",
+        "before": [
+          {
+            "annualKwh": "3500",
+            "gridArea": "wien"
+          },
+          2450
+        ],
+        "at": [
+          {
+            "annualKwh": "3500",
+            "gridArea": "noe"
+          },
+          1344
+        ],
+        "after": [
+          {
+            "annualKwh": "3500",
+            "gridArea": "ooe"
+          },
+          1848
+        ]
+      },
+      "zeroKwhDivisionGuard": {
+        "basis": "AT-SNAP-BOUNDARY-ZERO-KWH: Transitioning annualKwh 0 -> 1 -> 2 activates consumption billing cleanly without division by zero",
+        "field": "annualKwh",
+        "outputId": "energyWorkNetCents",
+        "before": [
+          {
+            "annualKwh": "0",
+            "energyUnitNetCt": "14,50"
+          },
+          0
+        ],
+        "at": [
+          {
+            "annualKwh": "1",
+            "energyUnitNetCt": "14,50"
+          },
+          15
+        ],
+        "after": [
+          {
+            "annualKwh": "2",
+            "energyUnitNetCt": "14,50"
+          },
+          29
+        ]
+      }
+    }
+  }
+}

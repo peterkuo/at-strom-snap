@@ -1,0 +1,63 @@
+{
+  "version": "1.0.0",
+  "sourceVersion": "calculator-kit-1.0.0",
+  "shared": [
+    "calc-kit.js",
+    "tools/calculator-kit/calc-kit.css",
+    "tools/calculator-kit/runtime/json-schema-check.mjs",
+    "tools/calculator-kit/runtime/numeric.mjs",
+    "tools/calculator-kit/runtime/calendar.mjs",
+    "tools/calculator-kit/runtime/primitives.mjs",
+    "tools/calculator-kit/runtime/validate.mjs",
+    "tools/calculator-kit/runtime/engine.mjs",
+    "tools/calculator-kit/runtime/runtime-ui.mjs"
+  ],
+  "artifacts": [
+    "calc-descriptor.js",
+    "tools/calculator-kit/descriptor.json",
+    "tools/calculator-kit/calculator-kit.lock.json",
+    "tools/oracles/index.json"
+  ],
+  "checks": {
+    "amountInput": {
+      "kind": "amount",
+      "basis": "AT-SNAP-AMOUNT-001: Exact Euro cents / ct/kWh (0,00 .. 500,00) with Austrian/German decimal comma, rejecting grouping dots (1.000) and sub-cent precision (6,985)",
+      "regional": true
+    },
+    "annualKwhField": {
+      "kind": "field",
+      "basis": "AT-SNAP-FIELD-KWH-001: Annual consumption accepts integer 0..50000 kWh and retracts on decimals, negatives, or >50000",
+      "regional": true
+    },
+    "energyUnitField": {
+      "kind": "field",
+      "basis": "AT-SNAP-FIELD-ENERGY-001: Energy net unit price accepts 0,00..80,00 ct/kWh and retracts on invalid precision or out-of-range values",
+      "regional": true
+    },
+    "gridUsageField": {
+      "kind": "field",
+      "basis": "AT-SNAP-FIELD-GRID-001: Grid usage net rate accepts 0,00..40,00 ct/kWh and retracts on invalid values",
+      "regional": true
+    },
+    "snapShareField": {
+      "kind": "field",
+      "basis": "AT-SNAP-FIELD-SNAP-001: SNAP summer midday share accepts integer 0..80% and retracts on decimals, negatives, or >80%",
+      "regional": true
+    },
+    "snapShareZeroToActive": {
+      "kind": "boundary",
+      "basis": "AT-SNAP-BOUNDARY-SNAP-SHARE: Transitioning snapSharePct 0% -> 15% -> 40% monotonically increases snapSavingsGrossCents from 0 to 882 to 2352 cents",
+      "regional": true
+    },
+    "gridAreaLossLookup": {
+      "kind": "boundary",
+      "basis": "AT-SNAP-BOUNDARY-GRID-AREA: Switching gridArea wien -> noe -> ooe at 3,500 kWh maps exact 2026 E-Control Netzverlustentgelt 2450 -> 1344 -> 1848 cents",
+      "regional": true
+    },
+    "zeroKwhDivisionGuard": {
+      "kind": "boundary",
+      "basis": "AT-SNAP-BOUNDARY-ZERO-KWH: Transitioning annualKwh 0 -> 1 -> 2 activates consumption billing cleanly without division by zero",
+      "regional": true
+    }
+  }
+}

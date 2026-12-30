@@ -1,7 +1,7 @@
 {
-  "name": "at-strom-snap",
-  "short_name": "at-strom-snap",
-  "lang": "en",
+  "name": "Stromrechnung & SNAP (AT 2026)",
+  "short_name": "Strom SNAP",
+  "lang": "de",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
