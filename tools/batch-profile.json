@@ -22,7 +22,7 @@
   "checks": {
     "amountInput": {
       "kind": "amount",
-      "basis": "AT-SNAP-AMOUNT-001: Exact Euro cents / ct/kWh (0,00 .. 500,00) with Austrian/German decimal comma, rejecting grouping dots (1.000) and sub-cent precision (6,985)",
+      "basis": "AT-SNAP-AMOUNT-001: Exact Euro cents / ct/kWh (0,00 .. 500,00) with Austrian/German decimal comma, rejecting grouping dots (1.000) and sub-cent precision (6,585)",
       "regional": true
     },
     "annualKwhField": {
@@ -47,12 +47,12 @@
     },
     "snapShareZeroToActive": {
       "kind": "boundary",
-      "basis": "AT-SNAP-BOUNDARY-SNAP-SHARE: Transitioning snapSharePct 0% -> 15% -> 40% monotonically increases snapSavingsGrossCents from 0 to 882 to 2352 cents",
+      "basis": "AT-SNAP-BOUNDARY-SNAP-SHARE: Transitioning snapSharePct 0% -> 15% -> 40% monotonically increases snapSavingsGrossCents from 0 to 832 to 2218 cents",
       "regional": true
     },
     "gridAreaLossLookup": {
       "kind": "boundary",
-      "basis": "AT-SNAP-BOUNDARY-GRID-AREA: Switching gridArea wien -> noe -> ooe at 3,500 kWh maps exact 2026 E-Control Netzverlustentgelt 2450 -> 1344 -> 1848 cents",
+      "basis": "AT-SNAP-BOUNDARY-GRID-AREA: Switching gridArea wien -> noe -> ooe at 3,500 kWh maps exact 2027 E-Control Netzverlustentgelt 2058 -> 942 -> 1957 cents",
       "regional": true
     },
     "zeroKwhDivisionGuard": {

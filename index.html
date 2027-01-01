@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
   <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="Österreich Stromrechnung &amp; SNAP 20 % Netzrabatt Rechner (AT 2026): Energie, regionale SNE-V 2026 Netzentgelte mit 20 % Sommer-Mittagsrabatt (Apr–Sep 10:00–16:00), ElAbg, EAG-Förderkosten &amp; 20 % USt 100 % lokal berechnen.">
+  <meta name="description" content="Österreich Stromrechnung &amp; SNAP 20 % Netzrabatt Rechner (AT 2027): Energie, regionale SNE-T-V 2027 Netzentgelte mit 20 % Sommer-Mittagsrabatt (Apr–Sep 10:00–16:00), 1,5 ct ElAbg, 0 € EAG 2027 &amp; 20 % USt 100 % lokal berechnen.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Österreich Stromrechnung &amp; SNAP 20 % Netzrabatt Rechner (AT 2026)">
-  <meta property="og:description" content="Wie viel spart der neue E-Control SNAP 20 %-Sommer-Mittagsrabatt (Apr–Sep, 10:00–16:00) 2026? Exakte 4-Teile-Stromrechnung für Wien, NÖ, OÖ &amp; Steiermark.">
+  <meta property="og:title" content="Österreich Stromrechnung &amp; SNAP 20 % Netzrabatt Rechner (AT 2027)">
+  <meta property="og:description" content="Wie viel spart der E-Control SNAP 20 %-Sommer-Mittagsrabatt (Apr–Sep, 10:00–16:00) 2027? Exakte 4-Teile-Stromrechnung für Wien, NÖ, OÖ &amp; Steiermark (SNE-T-V 2027).">
   <title>Stromrechnung &amp; SNAP</title>
   <!-- web:head -->
   <link rel="manifest" href="./manifest.webmanifest">
@@ -33,7 +33,7 @@
         <div class="title-row">
           <svg class="brand-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
           <strong id="appTitle" data-text="appTitle">Stromrechnung &amp; SNAP</strong>
-          <span class="region-pill" dir="ltr" data-text="regionBadge">AT · 2026</span>
+          <span class="region-pill" dir="ltr" data-text="regionBadge">AT · 2027</span>
         </div>
         <span class="ver-wrap" dir="ltr">
           <small id="version"></small>
@@ -49,7 +49,7 @@
     </header>
 
     <div id="lawReview" class="law-banner" role="status" hidden>
-      <span data-text="lawReviewText">Tarifstand 2026 (SNE-V 2018-Novelle 2026, EAG-Förderbeitrag &amp; 0,1 ct ElAbg). Ab 2027 bitte neue E-Control-Netztarife und die Leistungspreis-Umstellung prüfen.</span>
+      <span data-text="lawReviewText">Tarifstand 2027 (SNE-T-V 2027 BGBl. II 381/2026, EAG 2027 ausgesetzt &amp; 1,5 ct ElAbg). Ab 01.01.2028 bitte neue E-Control-Netztarife und die Leistungspreis-Umstellung prüfen.</span>
     </div>
 
     <div id="storageBanner" class="storage-banner" role="status" hidden>
@@ -66,58 +66,58 @@
       <div class="results-col">
         <section class="card hero-card" aria-live="polite">
           <div class="hero-head">
-            <span class="label" data-text="heroLabel">Jahresstromrechnung 2026 (Brutto inkl. 20 % USt)</span>
-            <span id="statusPill" class="status-pill" data-status="ok">SNAP −20 % spart +8,82 €/Jahr</span>
+            <span class="label" data-text="heroLabel">Jahresstromrechnung 2027 (Brutto inkl. 20 % USt)</span>
+            <span id="statusPill" class="status-pill" data-status="ok">SNAP −20 % spart +8,32 €/Jahr</span>
           </div>
 
           <div class="hero-metric">
-            <output id="annualTotalOut" dir="ltr">1.134,16 € / Jahr</output>
-            <span id="monthlyTotalOut" class="sub-metric num" dir="ltr">94,51 € / Mo</span>
+            <output id="annualTotalOut" dir="ltr">1.121,70 € / Jahr</output>
+            <span id="monthlyTotalOut" class="sub-metric num" dir="ltr">93,48 € / Mo</span>
           </div>
 
           <div class="compare-bars" aria-hidden="true">
             <div class="bar-row">
               <span class="bar-label" data-text="barEnergyLabel">1. Energie (Netto)</span>
-              <div class="bar-track"><span id="barEnergyFill" class="bar-fill bar-energy" style="width:49%"></span></div>
+              <div class="bar-track"><span id="barEnergyFill" class="bar-fill bar-energy" style="width:50%"></span></div>
               <strong id="barEnergyVal" class="bar-val num" dir="ltr">555,50 €</strong>
             </div>
             <div class="bar-row">
               <span class="bar-label" data-text="barGridLabel">2. Netz nach SNAP</span>
-              <div class="bar-track"><span id="barGridFill" class="bar-fill bar-grid" style="width:30%"></span></div>
-              <strong id="barGridVal" class="bar-val num accent-text" dir="ltr">341,61 €</strong>
+              <div class="bar-track"><span id="barGridFill" class="bar-fill bar-grid" style="width:29%"></span></div>
+              <strong id="barGridVal" class="bar-val num accent-text" dir="ltr">326,75 €</strong>
             </div>
             <div class="bar-row">
               <span class="bar-label" data-text="barLeviesLabel">3. Abgaben (Netto)</span>
-              <div class="bar-track"><span id="barLeviesFill" class="bar-fill bar-levies" style="width:4%"></span></div>
-              <strong id="barLeviesVal" class="bar-val num" dir="ltr">48,02 €</strong>
+              <div class="bar-track"><span id="barLeviesFill" class="bar-fill bar-levies" style="width:5%"></span></div>
+              <strong id="barLeviesVal" class="bar-val num" dir="ltr">52,50 €</strong>
             </div>
             <div class="bar-row">
               <span class="bar-label" data-text="barVatLabel">4. 20 % USt</span>
               <div class="bar-track"><span id="barVatFill" class="bar-fill bar-vat" style="width:17%"></span></div>
-              <strong id="barVatVal" class="bar-val num" dir="ltr">189,03 €</strong>
+              <strong id="barVatVal" class="bar-val num" dir="ltr">186,95 €</strong>
             </div>
           </div>
 
           <div class="hero-foot-grid">
             <div class="foot-cell">
               <span class="muted" data-text="kpiSnapSavingsLabel">SNAP-Ersparnis (Brutto)</span>
-              <strong id="snapSavingsOut" class="num accent-text" dir="ltr">8,82 € / Jahr</strong>
+              <strong id="snapSavingsOut" class="num accent-text" dir="ltr">8,32 € / Jahr</strong>
               <small id="snapSavingsSub" class="cell-sub num" dir="ltr">525 kWh im Apr–Sep 10–16h</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiSnapRateLabel">SNAP-Netzpreis (Netto)</span>
-              <strong id="snapRateOut" class="num" dir="ltr">5,58 ct/kWh</strong>
-              <small id="snapRateSub" class="cell-sub num" dir="ltr">Regulär 6,98 ct/kWh (−20 % Arbeit)</small>
+              <strong id="snapRateOut" class="num" dir="ltr">5,26 ct/kWh</strong>
+              <small id="snapRateSub" class="cell-sub num" dir="ltr">Regulär 6,58 ct/kWh (−20 % Arbeit)</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiEffUnitLabel">Ø Gesamtpreis (Brutto)</span>
-              <strong id="effUnitOut" class="num" dir="ltr">32,40 ct/kWh</strong>
-              <small id="effUnitSub" class="cell-sub num" dir="ltr">Ohne SNAP: 1.142,98 €/Jahr</small>
+              <strong id="effUnitOut" class="num" dir="ltr">32,05 ct/kWh</strong>
+              <small id="effUnitSub" class="cell-sub num" dir="ltr">Ohne SNAP: 1.130,02 €/Jahr</small>
             </div>
             <div class="foot-cell">
               <span class="muted" data-text="kpiNoSnapLabel">Vergleich ohne SNAP</span>
-              <strong id="noSnapTotalOut" class="num" dir="ltr">1.142,98 €</strong>
-              <small id="noSnapSub" class="cell-sub num" dir="ltr">95,25 €/Mo bei 0 % Mittagsanteil</small>
+              <strong id="noSnapTotalOut" class="num" dir="ltr">1.130,02 €</strong>
+              <small id="noSnapSub" class="cell-sub num" dir="ltr">94,17 €/Mo bei 0 % Mittagsanteil</small>
             </div>
           </div>
 
@@ -125,10 +125,10 @@
         </section>
 
         <section class="card actions-card">
-          <p class="statutory-bar" data-text="formulaRuleBar">Exakte Euro-Cent-Arithmetik (BigInt HALF_UP) · E-Control SNE-V 2026 · SNAP −20 % · 20 % USt</p>
+          <p class="statutory-bar" data-text="formulaRuleBar">Exakte Euro-Cent-Arithmetik (BigInt HALF_UP) · E-Control SNE-T-V 2027 · SNAP −20 % · 20 % USt</p>
           <div class="trace-meta" dir="ltr">
             <span data-text="traceLabel">Aktives Regelwerk:</span>
-            <code id="traceRuleVal">at-strom-snap-2026 · 2026-12-30</code>
+            <code id="traceRuleVal">at-strom-snap-2027 · 2027-01-01</code>
           </div>
 
           <button id="shareIncludeScenarioBtn" type="button" class="privacy-optin-btn" aria-pressed="false">
@@ -165,7 +165,7 @@
       <div class="controls-col">
         <section class="card controls-card">
           <div class="field preset-field">
-            <span class="label" data-text="presetLabel">Österreich-Szenarien (NE7 · 2026)</span>
+            <span class="label" data-text="presetLabel">Österreich-Szenarien (NE7 · 2027)</span>
             <div class="preset-grid" role="group">
               <button id="presetWienAptBtn" type="button" class="preset-btn" aria-pressed="false" data-text="presetWienApt">Wien · 2.000</button>
               <button id="presetWienFamBtn" type="button" class="preset-btn" aria-pressed="true" data-text="presetWienFam">Wien · 3.500</button>
@@ -175,12 +175,12 @@
           </div>
 
           <div class="field">
-            <span class="label" data-text="gridAreaLabel">Netzgebiet (NE7 · SNE-V 2026 Arbeitspreis)</span>
+            <span class="label" data-text="gridAreaLabel">Netzgebiet (NE7 · SNE-T-V 2027 Arbeitspreis)</span>
             <div class="seg-row-4" role="group">
-              <button type="button" class="seg-btn" data-grid-area="wien" aria-pressed="true" data-text="areaWien">Wien · 6,98</button>
-              <button type="button" class="seg-btn" data-grid-area="noe" aria-pressed="false" data-text="areaNoe">NÖ · 8,79</button>
-              <button type="button" class="seg-btn" data-grid-area="ooe" aria-pressed="false" data-text="areaOoe">OÖ · 6,29</button>
-              <button type="button" class="seg-btn" data-grid-area="stmk" aria-pressed="false" data-text="areaStmk">Stmk · 8,82</button>
+              <button type="button" class="seg-btn" data-grid-area="wien" aria-pressed="true" data-text="areaWien">Wien · 6,58</button>
+              <button type="button" class="seg-btn" data-grid-area="noe" aria-pressed="false" data-text="areaNoe">NÖ · 7,52</button>
+              <button type="button" class="seg-btn" data-grid-area="ooe" aria-pressed="false" data-text="areaOoe">OÖ · 6,42</button>
+              <button type="button" class="seg-btn" data-grid-area="stmk" aria-pressed="false" data-text="areaStmk">Stmk · 8,29</button>
             </div>
           </div>
 
@@ -195,8 +195,8 @@
           </div>
 
           <div class="statutory-box">
-            <strong data-text="statutoryBoxTitle">2026 Abgaben (Netto): 0,10 ct ElAbg + 0,62 ct EAG + 22,82 €/J fix</strong>
-            <small data-text="statutoryBoxDetail">ElAbgG 2026 Haushalte 0,100 ct/kWh · EAG-Förderbeitrag 0,620 ct/kWh + 3,796 €/J (BGBl. II 301/2025) · Förderpauschale 19,02 €/J · Netz fix 80,16 €/J (Stmk 82,80 €/J mit 28,80 € Messung) · 20 % USt.</small>
+            <strong data-text="statutoryBoxTitle">2027 Abgaben (Netto): 1,50 ct ElAbg · 0 € EAG · 82,80 €/J Netz fix</strong>
+            <small data-text="statutoryBoxDetail">ElAbgG 2027 Regelsatz 1,500 ct/kWh · EAG-Förderpauschale (BGBl. I 112/2026) &amp; Förderbeitrag 2027 ausgesetzt (0 €) · Netz-Pauschalpreis 82,80 €/J (690 ct/Mo, ohne Messentgelt) · 20 % USt.</small>
           </div>
 
           <div class="num-grid">
@@ -243,7 +243,7 @@
             <label for="gridUsageInput" class="label" data-text="gridUsageLabel">Netznutzung Netto (ct/kWh)</label>
             <div class="stepper">
               <button id="gridUsageDown" type="button" aria-label="-0.50 ct" data-text="stepHalfDown">−0,5</button>
-              <input size="1" id="gridUsageInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="40,00" value="6,98" dir="ltr">
+              <input size="1" id="gridUsageInput" type="text" inputmode="decimal" autocomplete="off" data-min="0,00" data-max="40,00" value="6,58" dir="ltr">
               <button id="gridUsageUp" type="button" aria-label="+0.50 ct" data-text="stepHalfUp">+0,5</button>
             </div>
           </div>
@@ -269,7 +269,7 @@
     </button>
 
     <section class="help-section">
-      <h3 data-text="rulesHeading">Offizielle 2026er E-Control SNAP-Regeln &amp; Abgaben</h3>
+      <h3 data-text="rulesHeading">Offizielle 2027er E-Control SNAP-Regeln &amp; Abgaben</h3>
       <p data-text="rulesBody"></p>
     </section>
 

@@ -14,6 +14,7 @@ const { messages, detectLanguage } = require('../locales.js');
 const {
   LAW_META,
   isLawReviewDue,
+  isInSnapWindow,
   fmtEuro,
   fmtSignedEuro,
   parseStrictInt,
@@ -54,57 +55,58 @@ test('(A) class AT region UI: de + en locales, complete labels, safe fallback to
   assert.equal(detectLanguage([], 'fr-FR'), 'en');
 });
 
-test('Austria 2026 E-Control SNE-V & SNAP 20% summer midday grid discount accuracy', () => {
-  // 1. Default Wien family 3,500 kWh, 15% SNAP
+test('Austria 2027 E-Control SNE-T-V 2027 & SNAP 20% summer midday grid discount accuracy (plus 2026 historical)', () => {
+  // 1. Default 2027 Wien family 3,500 kWh, 15% SNAP
   const fam = computeAustriaStromSnap({
     annualKwh: '3500',
     gridArea: 'wien',
     energyUnitNetCt: '14,50',
     energyBaseMonthlyEur: '4,00',
-    gridUsageNetCt: '6,98',
+    gridUsageNetCt: '6,58',
     snapSharePct: '15'
   });
   assert.equal(fam.ok, true);
   assert.equal(fam.snapKwh, 525);
-  assert.equal(fam.snapUnitNetCct, 558);
+  assert.equal(fam.snapUnitNetCct, 526);
   assert.equal(fam.energyTotalNetCents, 55550);
-  assert.equal(fam.snapSavingsNetCents, 735);
-  assert.equal(fam.gridTotalAfterSnapNetCents, 34161);
-  assert.equal(fam.leviesTotalNetCents, 4802);
-  assert.equal(fam.vatAfterSnapCents, 18903);
-  assert.equal(fam.totalGrossNoSnapCents, 114298);
-  assert.equal(fam.totalGrossAfterSnapCents, 113416);
-  assert.equal(fam.snapSavingsGrossCents, 882);
-  assert.equal(fam.effectiveGrossUnitCct, 3240);
+  assert.equal(fam.snapSavingsNetCents, 693);
+  assert.equal(fam.gridTotalNoSnapNetCents, 33368);
+  assert.equal(fam.gridTotalAfterSnapNetCents, 32675);
+  assert.equal(fam.leviesTotalNetCents, 5250);
+  assert.equal(fam.vatAfterSnapCents, 18695);
+  assert.equal(fam.totalGrossNoSnapCents, 113002);
+  assert.equal(fam.totalGrossAfterSnapCents, 112170);
+  assert.equal(fam.snapSavingsGrossCents, 832);
+  assert.equal(fam.effectiveGrossUnitCct, 3205);
 
-  // 2. Netz NÖ reference 3,500 kWh pure grid net = 401.25 EUR before SNAP
+  // 2. Netz NÖ 2027 reference 3,500 kWh pure grid net = 355.42 EUR before SNAP
   const noeRef = computeAustriaStromSnap({
     annualKwh: '3500',
     gridArea: 'noe',
     energyUnitNetCt: '0,00',
     energyBaseMonthlyEur: '0,00',
-    gridUsageNetCt: '8,79',
+    gridUsageNetCt: '7,52',
     snapSharePct: '25'
   });
-  assert.equal(noeRef.gridTotalNoSnapNetCents, 40125);
-  assert.equal(noeRef.snapUnitNetCct, 703);
-  assert.equal(noeRef.snapSavingsGrossCents, 1848);
+  assert.equal(noeRef.gridTotalNoSnapNetCents, 35542);
+  assert.equal(noeRef.snapUnitNetCct, 602);
+  assert.equal(noeRef.snapSavingsGrossCents, 1575);
 
-  // 3. Steiermark EV+HP 8,500 kWh, 40% SNAP (incl. official 28.80 EUR/yr metering fee)
+  // 3. Steiermark 2027 EV+HP 8,500 kWh, 40% SNAP (uniform 82.80 EUR/yr Pauschalpreis)
   const stmk = computeAustriaStromSnap({
     annualKwh: '8500',
     gridArea: 'stmk',
     energyUnitNetCt: '13,90',
     energyBaseMonthlyEur: '4,00',
-    gridUsageNetCt: '8,82',
+    gridUsageNetCt: '8,29',
     snapSharePct: '40'
   });
   assert.equal(stmk.snapKwh, 3400);
-  assert.equal(stmk.snapUnitNetCct, 706);
+  assert.equal(stmk.snapUnitNetCct, 663);
   assert.equal(stmk.gridFixedNetCents, 8280);
-  assert.equal(stmk.snapSavingsNetCents, 5984);
-  assert.equal(stmk.snapSavingsGrossCents, 7181);
-  assert.equal(stmk.totalGrossAfterSnapCents, 253769);
+  assert.equal(stmk.snapSavingsNetCents, 5644);
+  assert.equal(stmk.snapSavingsGrossCents, 6773);
+  assert.equal(stmk.totalGrossAfterSnapCents, 254090);
 
   // 4. SNAP applies ONLY to gridUsageNetCt, NEVER to energy, gridLoss, gridFixed, or statutory levies
   const zeroGrid = computeAustriaStromSnap({
@@ -124,7 +126,43 @@ test('Austria 2026 E-Control SNE-V & SNAP 20% summer midday grid discount accura
   assert.equal(zeroKwh.ok, true);
   assert.equal(zeroKwh.hasConsumption, false);
   assert.equal(zeroKwh.effectiveGrossUnitCct, 0);
-  assert.equal(zeroKwh.totalGrossAfterSnapCents, 18118);
+  assert.equal(zeroKwh.totalGrossAfterSnapCents, 15696);
+
+  // 6. Historical 2026 ruleSet preserved (incl. OÖ SNE-V § 10(1) statutory 28.80 EUR/yr three-phase ceiling)
+  const histOoe = computeAustriaStromSnap({
+    annualKwh: '3500',
+    gridArea: 'ooe',
+    energyUnitNetCt: '14,50',
+    energyBaseMonthlyEur: '4,00',
+    gridUsageNetCt: '6,29',
+    snapSharePct: '20',
+    evaluationDate: '2026-06-15'
+  });
+  assert.equal(histOoe.ok, true);
+  assert.equal(histOoe.snapshot.ruleSetId, 'at-strom-snap-2026');
+  assert.equal(histOoe.gridFixedNetCents, 8280);
+  assert.equal(histOoe.leviesTotalNetCents, 4802);
+  assert.equal(histOoe.totalGrossAfterSnapCents, 109936);
+});
+
+test('SNAP Apr-Sep 10:00 inclusive and 16:00 exclusive boundaries tested separately', () => {
+  // Date boundaries (Apr 1 - Sep 30 inclusive)
+  assert.equal(isInSnapWindow(3, 12, 0), false);
+  assert.equal(isInSnapWindow(4, 10, 0), true);
+  assert.equal(isInSnapWindow(9, 15, 59), true);
+  assert.equal(isInSnapWindow(10, 12, 0), false);
+
+  // 10:00 start boundary (inclusive: 09:59 excluded, 10:00 included)
+  assert.equal(isInSnapWindow(4, 9, 59), false);
+  assert.equal(isInSnapWindow(4, 10, 0), true);
+  assert.equal(isInSnapWindow(7, 10, 0), true);
+
+  // 16:00 end boundary (exclusive: 15:59 included, 16:00 excluded)
+  assert.equal(isInSnapWindow(4, 15, 45), true);
+  assert.equal(isInSnapWindow(4, 15, 59), true);
+  assert.equal(isInSnapWindow(4, 16, 0), false);
+  assert.equal(isInSnapWindow(9, 16, 0), false);
+  assert.equal(isInSnapWindow(9, 16, 15), false);
 });
 
 test('strict parsers & sign-after-rounding fmtEuro', () => {
@@ -145,12 +183,12 @@ test('strict parsers & sign-after-rounding fmtEuro', () => {
 
 test('LAW_META statutory metadata and reviewDue boundary', () => {
   assert.equal(LAW_META.region, 'AT');
-  assert.equal(LAW_META.taxYear, 2026);
-  assert.equal(LAW_META.effectiveFrom, '2026-01-01');
-  assert.equal(LAW_META.reviewDue, '2027-01-01');
-  assert.equal(LAW_META.officialUrl, 'https://www.e-control.at/konsumenten/strom/strompreis/was-steckt-hinter-den-netzentgelten');
+  assert.equal(LAW_META.taxYear, 2027);
+  assert.equal(LAW_META.effectiveFrom, '2027-01-01');
+  assert.equal(LAW_META.reviewDue, '2028-01-01');
+  assert.equal(LAW_META.officialUrl, 'https://www.e-control.at/de/sommer-nieder-arbeitspreis');
 
-  const dueDay = new Date('2027-01-01T00:00:00');
+  const dueDay = new Date('2028-01-01T00:00:00');
   assert.equal(isLawReviewDue(new Date(+dueDay - 1)), false);
   assert.equal(isLawReviewDue(dueDay), true);
   assert.equal(isLawReviewDue(new Date(+dueDay + 86400000)), true);

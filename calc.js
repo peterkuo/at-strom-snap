@@ -1,7 +1,7 @@
 'use strict';
 
-// Single-source-of-truth adapter delegating all Austria 2026 Electricity Bill + E-Control SNAP 20%
-// Summer Midday Grid Usage Fee Discount (Apr 1 – Sep 30, 10:00–16:00) calculations to calculator-kit + descriptor.
+// Single-source-of-truth adapter delegating all Austria 2027 (plus historical 2026) Electricity Bill + E-Control SNAP 20%
+// Summer Midday Grid Usage Fee Discount (Apr 1 – Sep 30, [10:00, 16:00)) calculations to calculator-kit + descriptor.
 const AtStromSnapCalc = (() => {
 const isNodeCjs = typeof module !== 'undefined' && typeof require === 'function';
 const CK = isNodeCjs
@@ -16,8 +16,9 @@ if (!CK || !DESCRIPTOR) {
 }
 
 const kitEngine = CK.createCalculatorEngine(DESCRIPTOR);
-const AT_PARAMS = DESCRIPTOR.params.at2026;
-const ACTIVE_RULESET = DESCRIPTOR.ruleSets[0];
+const AT_PARAMS = DESCRIPTOR.params.at2027;
+const ACTIVE_RULESET = DESCRIPTOR.ruleSets.find(r => r.id === 'at-strom-snap-2027')
+  || DESCRIPTOR.ruleSets[DESCRIPTOR.ruleSets.length - 1];
 
 const LAW_META = Object.freeze({
   region: 'AT',
@@ -52,7 +53,7 @@ const DEFAULT_STATE = Object.freeze({
   gridArea: 'wien',
   energyUnitNetCct: 1450,
   energyBaseMonthlyCents: 400,
-  gridUsageNetCct: 698,
+  gridUsageNetCct: 658,
   snapSharePct: 15
 });
 
@@ -62,7 +63,7 @@ const PRESET_SCENARIOS = Object.freeze({
     gridArea: 'wien',
     energyUnitNetCct: 1450,
     energyBaseMonthlyCents: 400,
-    gridUsageNetCct: 698,
+    gridUsageNetCct: 658,
     snapSharePct: 15
   }),
   wienFamily3500: Object.freeze({
@@ -70,7 +71,7 @@ const PRESET_SCENARIOS = Object.freeze({
     gridArea: 'wien',
     energyUnitNetCct: 1450,
     energyBaseMonthlyCents: 400,
-    gridUsageNetCct: 698,
+    gridUsageNetCct: 658,
     snapSharePct: 15
   }),
   noeSmart5000: Object.freeze({
@@ -78,7 +79,7 @@ const PRESET_SCENARIOS = Object.freeze({
     gridArea: 'noe',
     energyUnitNetCct: 1450,
     energyBaseMonthlyCents: 400,
-    gridUsageNetCct: 879,
+    gridUsageNetCct: 752,
     snapSharePct: 25
   }),
   stmkEvHp8500: Object.freeze({
@@ -86,10 +87,22 @@ const PRESET_SCENARIOS = Object.freeze({
     gridArea: 'stmk',
     energyUnitNetCct: 1390,
     energyBaseMonthlyCents: 400,
-    gridUsageNetCct: 882,
+    gridUsageNetCct: 829,
     snapSharePct: 40
   })
 });
+
+// Statutory E-Control SNAP window (SNE-T-V 2027 § 2(1) Z 5 / SNE-G-V § 7(3) / SNE-V 2018-Novelle 2026 § 2(1) Z 9):
+// 1 April through 30 September (months 4..9), daily [10:00, 16:00) local Europe/Vienna time
+// (10:00 inclusive, 16:00 exclusive — 24 quarter-hours 10:00–10:15 through 15:45–16:00).
+function isInSnapWindow(month, hour, minute = 0) {
+  if (!Number.isInteger(month) || month < 1 || month > 12) return false;
+  if (!Number.isInteger(hour) || hour < 0 || hour > 23) return false;
+  if (!Number.isInteger(minute) || minute < 0 || minute > 59) return false;
+  if (month < 4 || month > 9) return false;
+  const totalMinutes = hour * 60 + minute;
+  return totalMinutes >= 10 * 60 && totalMinutes < 16 * 60;
+}
 
 function fmtEuro(n, lang = 'de') {
   const num = Number(n) || 0;
@@ -453,6 +466,7 @@ function computeAustriaStromSnap(input = {}, options = {}) {
 return Object.freeze({
   LAW_META,
   isLawReviewDue,
+  isInSnapWindow,
   GRID_AREAS,
   GRID_AREA_DEFAULTS,
   MAX_ANNUAL_KWH,
